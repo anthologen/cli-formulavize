@@ -9,8 +9,8 @@ import {
   RendererRegistry,
   type HeadlessRenderOptions,
 } from "@formulavize/renderer-api-formulavize";
-import { headlessRendererDescriptors } from "../renderers/headlessRenderers";
-import { makeNodeSourceFetcher } from "./nodeSourceFetcher";
+import { headlessRendererDescriptors } from "./headlessRenderers.js";
+import { makeNodeSourceFetcher } from "./nodeSourceFetcher.js";
 
 // Every format some headless renderer can write. Derived rather than listed so
 // a renderer bringing a format of its own needs no change here.

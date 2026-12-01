@@ -1,0 +1,25 @@
+allowBuilds:
+  esbuild: true
+  "@formulavize/compiler-frontend-fiz": true
+  "@formulavize/lang-fiz": true
+  "@formulavize/lezer-fiz": true
+  "@formulavize/renderer-api-formulavize": true
+  "@formulavize/renderer-cytoscape-formulavize": true
+  "@formulavize/renderer-minimal-formulavize": true
+
+minimumReleaseAgeExclude:
+  - "@formulavize/compiler-frontend-fiz"
+  - "@formulavize/lang-fiz"
+  - "@formulavize/lezer-fiz"
+  - "@formulavize/renderer-api-formulavize"
+  - "@formulavize/renderer-cytoscape-formulavize"
+  - "@formulavize/renderer-minimal-formulavize"
+
+onlyBuiltDependencies:
+  - "@formulavize/compiler-frontend-fiz"
+  - "@formulavize/lang-fiz"
+  - "@formulavize/lezer-fiz"
+  - "@formulavize/renderer-api-formulavize"
+  - "@formulavize/renderer-cytoscape-formulavize"
+  - "@formulavize/renderer-minimal-formulavize"
+  - esbuild
