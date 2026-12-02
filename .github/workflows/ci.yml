@@ -1,0 +1,42 @@
+name: Run Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm test:format
+
+      # The published entry point is run by node's ESM loader, which a bundler
+      # does not stand in for: a missing '.js' on a relative import or a named
+      # import of a CommonJS module only fails here. The minimal renderer is
+      # used because it draws without a canvas backend.
+      - name: Smoke test the built CLI
+        run: |
+          node dist/cliMain.js tests/samples/minimal_renderer_sample.fiz -o smoke.txt
+          cat smoke.txt
