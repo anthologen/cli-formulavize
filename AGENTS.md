@@ -83,12 +83,13 @@ print exactly one directory.
 reached only by its `./headless` subpath. They are real dependencies here
 because this is the caller that reaches it.
 
-`vue` is a **devDependency only**. Both renderer packages declare it as a
-non-optional peer, and nothing the CLI imports needs it: the `./headless` and
-`./meta` subpaths carry no component. It is installed here so the peer resolves
-during development; a consumer of the published CLI will see a peer warning for
-it until those two packages mark `vue` optional the way
-`renderer-api-formulavize` already does.
+**`vue` is not a dependency of this package at all**, and must not become one.
+Nothing the CLI imports needs it: `./headless` and `./meta` carry no component.
+That is only installable because both renderer packages declare `vue` as an
+**optional** peer, which they do from **1.0.1** onward — which is why their
+ranges here are `^1.0.1` and not `^1.0.0`. Loosening either range back would
+make npm pull the whole Vue runtime into a terminal-only install (measured: 52
+packages instead of 29 for the cytoscape renderer).
 
 ## Architecture
 
