@@ -1,6 +1,7 @@
 # @formulavize/cli-formulavize
 
-The command line renderer for [formulavize](https://github.com/formulavize).
+The command line renderer for
+[formulavize](https://github.com/formulavize/editor-formulavize).
 It compiles a `.fiz` recipe and writes the drawing to a file, with no browser
 and no editor involved.
 
@@ -40,15 +41,27 @@ A recipe's own `^<name>{ }` directive selects the renderer here exactly as it
 does in the editor, resolved by the same `RendererRegistry`:
 
 ```fiz
+// recipe.fiz
 ^minimal {}
 
 data = load()
 process(data)
 ```
 
+The directive is resolved before any flag is read, so `--output` and `--format`
+choose a format _within_ what that renderer can write — they cannot select a
+different renderer:
+
 ```sh
-fviz recipe.fiz          # writes recipe.txt, the minimal renderer's format
-fviz recipe.fiz -o x.svg # the cytoscape renderer, the default when none is named
+fviz recipe.fiz             # writes recipe.txt, the minimal renderer's only format
+fviz recipe.fiz -o out.svg  # Error: renderer "minimal" cannot write svg (supports: txt)
+```
+
+A recipe that names no renderer falls back to the default, cytoscape:
+
+```sh
+fviz plain.fiz              # writes plain.png, cytoscape's own default format
+fviz plain.fiz -o out.svg   # writes out.svg
 ```
 
 A recipe naming a renderer that cannot draw outside a browser is **reported**,
