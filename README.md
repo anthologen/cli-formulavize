@@ -65,7 +65,7 @@ fviz plain.fiz -o out.svg   # writes out.svg
 ```
 
 A recipe naming a renderer that cannot draw outside a browser is **reported**,
-not quietly drawn by another one.
+not quietly drawn by another renderer.
 
 ### Imports resolve against the recipe
 
