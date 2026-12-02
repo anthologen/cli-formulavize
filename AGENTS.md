@@ -133,6 +133,11 @@ longer pulls in every `@types` package implicitly, and without it every
 `tsconfig.build.json` resets `"paths": {}`, because emitted JavaScript cannot
 carry a path alias.
 
+Neither tsconfig carries comments. `tsc` reads them as JSONC and would accept
+them, but `JSON.parse`, `jq` and `json.load` all fail on a commented file, and
+no other tsconfig in the formulavize repos has them. **This file is where that
+reasoning lives instead** — explain a compiler option here, not in the JSON.
+
 ### Imports without an origin
 
 `nodeSourceFetcher.ts` is the one module that touches `node:fs`. It is why the

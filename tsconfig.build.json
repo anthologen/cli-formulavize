@@ -5,8 +5,6 @@
     "outDir": "dist",
     "declaration": true,
     "declarationMap": true,
-    // Emitted JavaScript is run by node directly, not bundled, so the build
-    // resolves the way node will: relative imports must carry '.js'.
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "paths": {}

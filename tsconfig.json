@@ -14,7 +14,6 @@
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "lib": ["esnext", "dom"],
-    // TypeScript 6 no longer picks up every @types package implicitly.
     "types": ["node"],
     "skipLibCheck": true
   }
