@@ -1,6 +1,6 @@
 {
   "name": "@formulavize/cli-formulavize",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Command line renderer for formulavize: compiles a .fiz recipe and writes it to a file",
   "keywords": [
     "fiz",
