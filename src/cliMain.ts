@@ -69,6 +69,10 @@ function createProgram(): Command {
     )
     .option("--no-descriptions", "Do not render node/edge description text")
     .helpOption("-h, --help", "Show this help")
+    .addHelpText(
+      "after",
+      "\nfiz language documentation: https://docs.formulavize.com\n",
+    )
     .showHelpAfterError();
 
   return program;
